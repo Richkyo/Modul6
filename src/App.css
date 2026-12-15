@@ -1,0 +1,160 @@
+/* src/App.css — Gaya Dasar Aplikasi Papan Kanban Tugas Mandiri */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #F3F4F6;
+  color: #1F2937;
+}
+
+.wadah {
+  max-width: 720px;
+  margin: 36px auto;
+  padding: 0 20px;
+}
+
+.header-app {
+  margin-bottom: 20px;
+}
+
+.header-app h1 {
+  margin: 0 0 4px;
+  color: #1B365D;
+  font-size: 26px;
+}
+
+.header-app p {
+  margin: 0;
+  color: #687280;
+  font-size: 14px;
+}
+
+.kartu {
+  background: #FFFFFF;
+  border: 1px solid #D1D5DB;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 18px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.kartu h2 {
+  margin: 0 0 14px;
+  font-size: 17px;
+  color: #1B365D;
+}
+
+.baris {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.input,
+select {
+  padding: 10px 12px;
+  border: 1px solid #D1D5DB;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.input {
+  flex: 1;
+  min-width: 220px;
+}
+
+.tombol {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  background: #1B365D;
+  color: #FFFFFF;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.tombol:disabled {
+  background: #9CA3AF;
+  cursor: not-allowed;
+}
+
+.tombol-filter {
+  background: #E5E7EB;
+  color: #374151;
+  padding: 6px 12px;
+  font-size: 13px;
+}
+
+.tombol-filter.aktif {
+  background: #1B365D;
+  color: #FFFFFF;
+}
+
+.tombol-hapus {
+  background: #DC2626;
+  padding: 6px 10px;
+  font-size: 12px;
+}
+
+.daftar-tugas {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0 0;
+}
+
+.item-tugas {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid #E5E7EB;
+}
+
+.judul-tugas {
+  flex: 1;
+  font-size: 14px;
+}
+
+.judul-tugas.selesai {
+  text-decoration: line-through;
+  color: #9CA3AF;
+}
+
+.badge {
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.badge-Tinggi {
+  background: #FEE2E2;
+  color: #991B1B;
+}
+
+.badge-Sedang {
+  background: #FEF3C7;
+  color: #92400E;
+}
+
+.badge-Rendah {
+  background: #DCFCE7;
+  color: #166534;
+}
+
+.galat {
+  color: #DC2626;
+  font-size: 12px;
+  margin: 6px 0 0;
+}
+
+.kosong {
+  text-align: center;
+  color: #6B7280;
+  font-style: italic;
+  padding: 16px 0;
+}
