@@ -2,11 +2,23 @@ import { useState } from 'react';
 
 function TaskList({ tasks, onToggleTask, onDeleteTask }) {
   const [filter, setFilter] = useState('Semua');
+  const [searchQuery, setSearchQuery] = useState('');
+
+  const normalizedQuery = searchQuery.trim().toLowerCase();
 
   const filteredTasks = tasks.filter((task) => {
-    if (filter === 'Aktif') return !task.completed;
-    if (filter === 'Selesai') return task.completed;
-    return true;
+    const matchesStatus =
+      filter === 'Aktif'
+        ? !task.completed
+        : filter === 'Selesai'
+          ? task.completed
+          : true;
+
+    const matchesSearch =
+      normalizedQuery === '' ||
+      String(task.title || '').toLowerCase().includes(normalizedQuery);
+
+    return matchesStatus && matchesSearch;
   });
 
   const completedCount = tasks.filter((t) => t.completed).length;
@@ -31,8 +43,32 @@ function TaskList({ tasks, onToggleTask, onDeleteTask }) {
         </span>
       </div>
 
+      <div className="baris" style={{ marginTop: '12px', marginBottom: '12px', gap: '8px' }}>
+        <input
+          type="search"
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+          placeholder="Cari judul tugas..."
+          aria-label="Cari judul tugas"
+          style={{ flex: 1, padding: '8px 12px' }}
+        />
+        {searchQuery && (
+          <button
+            type="button"
+            className="tombol"
+            onClick={() => setSearchQuery('')}
+          >
+            Reset
+          </button>
+        )}
+      </div>
+
       {filteredTasks.length === 0 ? (
-        <p className="kosong">Tidak ada tugas pada kategori ini.</p>
+        <p className="kosong">
+          {normalizedQuery
+            ? `Tidak ada tugas yang cocok dengan "${searchQuery.trim()}" pada kategori ini.`
+            : 'Tidak ada tugas pada kategori ini.'}
+        </p>
       ) : (
         <ul className="daftar-tugas">
           {filteredTasks.map((task) => (
